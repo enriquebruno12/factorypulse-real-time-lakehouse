@@ -13,8 +13,8 @@ events.printSchema()
 
 # COMMAND ----------
 
-# MAGIC %skip
-# MAGIC events.write.format('delta').saveAsTable('workspace.default.bronze_machine_events')
+
+events.write.format('delta').mode('overwrite').saveAsTable('workspace.default.bronze_machine_events')
 
 # COMMAND ----------
 
@@ -47,8 +47,8 @@ silver_events.filter('event_at is NULL').count()
 
 # COMMAND ----------
 
-# MAGIC %skip
-# MAGIC silver_events.write.format('delta').saveAsTable('workspace.default.silver_machine_events')
+
+silver_events.write.format('delta').mode('overwrite').saveAsTable('workspace.default.silver_machine_events')
 
 # COMMAND ----------
 
@@ -80,8 +80,7 @@ daily_production.show()
 
 # COMMAND ----------
 
-# MAGIC %skip
-# MAGIC daily_production.write.format('delta').saveAsTable('workspace.default.gold_daily_production')
+daily_production.write.format('delta').mode('overwrite').saveAsTable('workspace.default.gold_daily_production')
 
 # COMMAND ----------
 
